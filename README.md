@@ -12,6 +12,30 @@ If you are building a companion robot, smart display, or interactive prop using 
   * `roboeyes_fast.py` *(Recommended)*: A high-performance iteration using **NumPy** arrays instead of PIL. This manipulates raw pixel memory directly, achieving a massive **10x performance boost** for butter-smooth 60FPS animations and fluid eye interpolations on low-powered boards.
   * `roboeyes.py`: The standard port utilizing Python PIL (Pillow) to draw to a frame buffer. Best for broader compatibility outside of numpy architectures.
 
+## Architecture & Rendering Pipeline
+
+```mermaid
+graph TD
+    subgraph Traditional Approach ["The Problem (Slow / High Overhead)"]
+        A1["Python Logic: 'Move Eye'"] --> B1["Pillow/PIL Library"]
+        B1 --> C1["Construct Image Object"]
+        C1 --> D1["Serialize Pixel by Pixel"]
+        D1 --> E1["Hardware SPI Driver"]
+        E1 --> F1["TFT Screen"]
+        style D1 fill:#ffcccc,stroke:#cc0000,stroke-width:2px
+    end
+
+    subgraph Custom Engine ["The Solution (Fast / Direct)"]
+        A2["Python Logic: 'Move Eye'"] --> B2["DeltaTime / Lerp Math"]
+        B2 --> C2["NumPy Raw Array Manipulation"]
+        C2 --> D2["Direct Byte-Buffer Transfer"]
+        D2 --> E2["Hardware SPI Driver"]
+        E2 --> F2["TFT Screen"]
+        style C2 fill:#ccffcc,stroke:#009900,stroke-width:2px
+        style D2 fill:#ccffcc,stroke:#009900,stroke-width:2px
+    end
+```
+
 ## Hardware Setup & Wiring
 
 To use this library natively, you will need a typical SPI TFT display (like an ST7789 240x240 or 240x320) connected to the Raspberry Pi GPIO pins.
